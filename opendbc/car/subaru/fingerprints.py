@@ -591,4 +591,22 @@ FW_VERSIONS = {
       b'\xa8\xfe\xf41\x00',
     ],
   },
+  CAR.SUBARU_OUTBACK_2025: {
+    (Ecu.abs, 0x7b0, None): [
+        b'\xa1 $\x15\x01',
+    ],
+    (Ecu.eps, 0x746, None): [
+        b'[\xc0\x90\x10\x00',
+    ], 
+    (Ecu.fwdCamera, 0x787, None): [
+        b'\x1a!\x08\x00C\x0e!\x08\x018',
+        b' \x02\x0e',
+    ],
+    (Ecu.engine, 0x7e0, None): [
+        b'\x08"`@\x07',
+    ],
+    (Ecu.transmission, 0x7e1, None): [
+        b'\xeb\x127!p',
+    ],
+  },
 }

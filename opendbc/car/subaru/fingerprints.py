@@ -602,10 +602,10 @@ FW_VERSIONS = {
         b'\x1a!\x08\x00C\x0e!\x08\x018',
         b' \x02\x0e',
     ],
-    (Ecu.engine, 0x7e0, None): [
+    (Ecu.engine, 0x7a2, None): [
         b'\x08"`@\x07',
     ],
-    (Ecu.transmission, 0x7e1, None): [
+    (Ecu.transmission, 0x7a3, None): [
         b'\xeb\x127!p',
     ],
   },

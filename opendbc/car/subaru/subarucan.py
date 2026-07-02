@@ -108,6 +108,14 @@ def create_es_lkas_state(packer, frame, es_lkas_state_msg, enabled, visual_alert
   if values["LKAS_Alert_Msg"] == 7:
     values["LKAS_Alert_Msg"] = 0
 
+  # Filter EyeSight driver attention and hands-on-wheel audio alerts when openpilot is in control.
+  # The 2025+ Outback's Driver Focus Assist sends these; openpilot's own DM (front camera) handles it instead.
+  if enabled:
+    if values["LKAS_Alert"] == 13:  # Stay_Alert
+      values["LKAS_Alert"] = 0
+    if values["LKAS_Alert"] == 18:  # Keep_Hands_On_Steering_Alert
+      values["LKAS_Alert"] = 0
+
   # Show Keep hands on wheel alert for openpilot steerRequired alert
   if visual_alert == VisualAlert.steerRequired:
     values["LKAS_Alert_Msg"] = 1
